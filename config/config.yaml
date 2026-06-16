@@ -1,0 +1,48 @@
+# Configuration for the time-series forecasting project.
+# Override the active file with TSF_CONFIG=/path/to/config.yaml.
+
+seed: 42
+device: auto            # auto | cpu | cuda
+
+data:
+  n_points: 6000        # length of the synthetic series
+  freq_daily: 24        # points per daily cycle (hourly data)
+  freq_weekly: 168      # points per weekly cycle
+  trend_slope: 0.0015
+  noise_std: 0.6
+  series_path: data/series.npy
+
+window:
+  input_len: 168        # look-back window (1 week of hourly points)
+  horizon: 24           # forecast the next 24 steps (1 day)
+
+split:
+  train: 0.7
+  val: 0.15
+  # test = remainder
+
+model:
+  type: lstm            # lstm | transformer
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.1
+  # transformer-only
+  d_model: 64
+  nhead: 4
+  dim_feedforward: 128
+
+train:
+  epochs: 30
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.0001
+  patience: 6           # early-stopping patience (epochs)
+  grad_clip: 1.0
+  num_workers: 0
+  checkpoint_dir: checkpoints
+  checkpoint_name: best.pt
+  tensorboard_dir: runs
+
+eval:
+  report_dir: reports
+  plot_name: forecast.png
